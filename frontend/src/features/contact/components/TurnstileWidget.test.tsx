@@ -1,5 +1,6 @@
 import { I18nextProvider } from 'react-i18next';
 import { ThemeProvider } from '../../../components/ThemeProvider';
+import { SITE_CONFIG } from '../../../data/site';
 import i18n from '../../../lib/i18n';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -80,7 +81,11 @@ describe('TurnstileWidget', () => {
       observer?.triggerIntersection(container, true);
     });
 
-    const script = await waitFor(() => document.querySelector<HTMLScriptElement>('script[data-turnstile-script]'));
+    const script = await waitFor(() => {
+      const element = document.querySelector<HTMLScriptElement>('script[data-turnstile-script]');
+      expect(element).toBeInTheDocument();
+      return element;
+    });
     await act(async () => {
       fireEvent.error(script!);
     });
@@ -88,7 +93,7 @@ describe('TurnstileWidget', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('El sistema antispam fue bloqueado');
     expect(screen.getByRole('link', { name: 'Abrir mi perfil de LinkedIn' })).toHaveAttribute(
       'href',
-      'https://www.linkedin.com/in/rodrigo-villar',
+      SITE_CONFIG.linkedinUrl,
     );
   });
 
