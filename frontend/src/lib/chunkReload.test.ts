@@ -5,7 +5,7 @@ const preloadFailure = (url: string) =>
   new Error(`Failed to fetch dynamically imported module: ${url}`);
 
 describe('isOptionalChunkFailure', () => {
-  it('recognises the optional 3D chunks', () => {
+  it('recognises optional visual chunks', () => {
     expect(
       isOptionalChunkFailure(
         preloadFailure('https://www.rodrigodvillar.com/assets/three-BIEv_vHk.js'),
@@ -13,6 +13,7 @@ describe('isOptionalChunkFailure', () => {
     ).toBe(true);
     expect(isOptionalChunkFailure(preloadFailure('/assets/HeroScene-4at_U5Dm.js'))).toBe(true);
     expect(isOptionalChunkFailure(preloadFailure('/assets/BentoWorldCanvas-C9x1b2Kd.js'))).toBe(true);
+    expect(isOptionalChunkFailure(preloadFailure('/assets/Favicon-BIEv_vHk.js'))).toBe(true);
     expect(isOptionalChunkFailure('assets/HeroScene-4at_U5Dm.js')).toBe(true);
   });
 
