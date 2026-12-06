@@ -2,6 +2,7 @@ import type { ReactNode, Ref } from 'react';
 import { m } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 import { useEntranceMotion } from '../../../hooks/useEntranceMotion';
+import { ABOUT_BENTO_GRID_CLASSES } from '../bentoLayout';
 
 interface BentoGridProps {
   children: ReactNode;
@@ -39,16 +40,7 @@ export function BentoGrid({ children, containerRef }: BentoGridProps) {
               },
             }
       }
-      className="
-        grid
-        grid-cols-1
-        sm:grid-cols-2
-        lg:grid-cols-4
-        auto-rows-[minmax(var(--bento-row),auto)]
-        gap-4
-        w-full
-        mx-auto
-      "
+      className={ABOUT_BENTO_GRID_CLASSES}
     >
       {children}
     </m.div>

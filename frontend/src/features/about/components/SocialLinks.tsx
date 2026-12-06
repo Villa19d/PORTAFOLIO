@@ -66,11 +66,9 @@ export function SocialLinks() {
           <MailIcon className="social-links__icon" />
         )}
       </span>
-      <span className="social-links__text">
-        <span className="social-links__name">{t('social.email')}</span>
-        <span className="social-links__handle" role="status">
-          {emailStatus}
-        </span>
+      <span className="social-links__name">{t('social.email')}</span>
+      <span className="social-links__handle" role="status">
+        {emailStatus}
       </span>
     </button>
   );
@@ -111,10 +109,8 @@ export function SocialLinks() {
               <span className="social-links__icon-box" aria-hidden="true">
                 <Icon className="social-links__icon" />
               </span>
-              <span className="social-links__text">
-                <span className="social-links__name">{t(labelKey)}</span>
-                <span className="social-links__handle">{handle}</span>
-              </span>
+              <span className="social-links__name">{t(labelKey)}</span>
+              <span className="social-links__handle">{handle}</span>
               <ArrowUpRightIcon className="social-links__arrow" />
             </a>,
           ),
