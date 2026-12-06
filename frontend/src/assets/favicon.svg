@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" data-theme="system" data-active="false">
+  <style>
+    [data-theme="light"] .tile { fill: #f6f8fa; stroke: #7d8590; }
+    [data-theme="light"] .cyan { stop-color: #00798c; }
+    [data-theme="light"] .green { stop-color: #1a7f37; }
+    [data-theme="light"] .status { fill: #7d8590; }
+    @media (prefers-color-scheme: light) {
+      [data-theme="system"] .tile { fill: #f6f8fa; stroke: #7d8590; }
+      [data-theme="system"] .cyan { stop-color: #00798c; }
+      [data-theme="system"] .green { stop-color: #1a7f37; }
+      [data-theme="system"] .status { fill: #7d8590; }
+    }
+    [data-active="true"] .status { fill: #39ff88; }
+    [data-theme="light"][data-active="true"] .status { fill: #1a7f37; }
+  </style>
+  <defs>
+    <linearGradient id="brand" x1="5" y1="10" x2="28" y2="25" gradientUnits="userSpaceOnUse">
+      <stop class="cyan" stop-color="#00e5ff"/>
+      <stop class="green" offset="1" stop-color="#39ff88"/>
+    </linearGradient>
+  </defs>
+  <rect class="tile" x="1" y="1" width="30" height="30" rx="8" fill="#0d1117" stroke="#506277" stroke-width="1.5"/>
+  <g fill="url(#brand)">
+    <path fill-rule="evenodd" d="M5.25 9.5h6.25c3.35 0 5.3 1.85 5.3 4.7 0 2.1-1.1 3.65-2.95 4.31l3.55 5.99h-3.89l-3.14-5.38H8.7v5.38H5.25zm3.45 3.05v3.6h2.59c1.3 0 2.02-.67 2.02-1.8s-.72-1.8-2.02-1.8z"/>
+    <path d="M16.7 9.5h3.6l2.35 9.95 2.9-9.95h3.52l-4.9 15h-3.31z"/>
+  </g>
+  <circle class="status" cx="25.5" cy="5.75" r="1.6" fill="#506277"/>
+</svg>
