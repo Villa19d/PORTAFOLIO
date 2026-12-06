@@ -25,6 +25,7 @@ import { CvTile } from './components/CvTile';
 import { LocationTile } from './components/LocationTile';
 import { SocialLinks } from './components/SocialLinks';
 import { useCapabilities } from '../../hooks/useCapabilities';
+import { ABOUT_BENTO_TILE_CLASSES } from './bentoLayout';
 
 const BentoGlow = lazy(() => import('./components/BentoGlow'));
 
@@ -61,7 +62,7 @@ export function AboutSection() {
 
   const bentoGrid = (
     <BentoGrid containerRef={bentoRef}>
-      <BentoTile label={t('about.introLabel')} className="col-span-1 sm:col-span-2 lg:row-span-2">
+      <BentoTile label={t('about.introLabel')} className={ABOUT_BENTO_TILE_CLASSES.intro}>
         <div className="flex h-full flex-col justify-end gap-3">
           {/* Same portrait as the Hero: the avif is already cached by its preload. */}
           <picture>
@@ -86,7 +87,7 @@ export function AboutSection() {
         </div>
       </BentoTile>
 
-      <BentoTile label={t('about.stackLabel')} className="col-span-1 sm:col-span-2 lg:col-span-2 lg:row-span-2">
+      <BentoTile label={t('about.stackLabel')} className={ABOUT_BENTO_TILE_CLASSES.stack}>
         <h3 className="text-sm font-mono uppercase tracking-widest text-text-muted">
           {t('about.stackLabel')}
         </h3>
@@ -115,36 +116,36 @@ export function AboutSection() {
         </ul>
       </BentoTile>
 
-      <BentoTile label={t('about.locationLabel')} className="col-span-1 lg:row-span-1 !p-0">
+      <BentoTile label={t('about.locationLabel')} className={`${ABOUT_BENTO_TILE_CLASSES.location} !p-0`}>
         <LocationTile />
       </BentoTile>
 
-      <BentoTile label={t('about.hobbiesLabel')} className="col-span-1 lg:row-span-1">
+      <BentoTile label={t('about.hobbiesLabel')} className={ABOUT_BENTO_TILE_CLASSES.hobbies}>
         <h3 className="text-sm font-mono uppercase tracking-widest text-text-muted">
           {t('about.hobbiesLabel')}
         </h3>
         <p className="text-sm leading-relaxed text-text">{PROFILE_BASE_DATA.hobbies[lang]}</p>
       </BentoTile>
 
-      <BentoTile label={t('about.currentlyLabel')} className="col-span-1 sm:col-span-2 lg:col-span-1 lg:row-span-1">
+      <BentoTile label={t('about.currentlyLabel')} className={ABOUT_BENTO_TILE_CLASSES.currently}>
         <h3 className="text-sm font-mono uppercase tracking-widest text-text-muted">
           {t('about.currentlyLabel')}
         </h3>
         <p className="text-sm leading-relaxed text-text">{PROFILE_BASE_DATA.currently[lang]}</p>
       </BentoTile>
 
-      <BentoTile label={t('about.cvLabel')} className="col-span-1 lg:row-span-1 !p-0 flex flex-col justify-center">
+      <BentoTile label={t('about.cvLabel')} className={`${ABOUT_BENTO_TILE_CLASSES.cv} !p-0 justify-center`}>
         <CvTile />
       </BentoTile>
 
-      <BentoTile label={t('about.linksLabel')} className="col-span-1 sm:col-span-2 lg:col-span-2 lg:row-span-1 !p-0">
+      <BentoTile label={t('about.linksLabel')} className={`${ABOUT_BENTO_TILE_CLASSES.links} !p-0`}>
         <SocialLinks />
       </BentoTile>
 
       {/* Mini world (S12): static card first, three is downloaded only on demand. */}
       <BentoTile
         label={t('about.worldLabel')}
-        className="col-span-1 sm:col-span-2 lg:col-span-4 lg:row-span-2 !p-0"
+        className={`${ABOUT_BENTO_TILE_CLASSES.world} !p-0`}
       >
         <BentoWorldTile />
       </BentoTile>

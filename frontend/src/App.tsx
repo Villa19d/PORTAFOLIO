@@ -7,6 +7,7 @@ import { ContactForm } from './features/contact/components/ContactForm';
 import { Hero } from './features/hero/components/Hero';
 import { TerminalLauncher } from './features/terminal/TerminalLauncher';
 import { BootIntroLauncher } from './features/boot-intro/BootIntroLauncher';
+import { ABOUT_BENTO_GRID_CLASSES, ABOUT_BENTO_TILE_CLASSES } from './features/about/bentoLayout';
 
 const LazyAboutSection = lazy(() =>
   import('./features/about/AboutSection').then(({ AboutSection }) => ({
@@ -83,20 +84,10 @@ function DeferredFeatureSection({
       {shouldLoad && <span role="status" className="sr-only">{t('experience.loading')}</span>}
       <div
         aria-hidden="true"
-        className={id === 'about'
-          ? 'grid grid-cols-1 auto-rows-[minmax(var(--bento-row),auto)] gap-4 sm:grid-cols-2 lg:grid-cols-4'
-          : 'flex gap-4 overflow-hidden'}
+        className={id === 'about' ? ABOUT_BENTO_GRID_CLASSES : 'flex gap-4 overflow-hidden'}
       >
         {(id === 'about'
-          ? [
-              'col-span-1 sm:col-span-2 lg:row-span-2',
-              'col-span-1 sm:col-span-2 lg:col-span-2 lg:row-span-2',
-              'col-span-1 lg:row-span-1',
-              'col-span-1 lg:row-span-1',
-              'col-span-1 sm:col-span-2 lg:row-span-1',
-              'col-span-1 lg:row-span-1',
-              'col-span-1 lg:row-span-1',
-            ]
+          ? Object.values(ABOUT_BENTO_TILE_CLASSES)
           : ['projects-placeholder-card', 'projects-placeholder-card', 'projects-placeholder-card']
         ).map((tileClass, item) => (
           <div
