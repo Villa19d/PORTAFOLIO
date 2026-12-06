@@ -45,8 +45,16 @@ function stubWebGL(available: boolean) {
 }
 
 function renderGate() {
-  const ref: RefObject<HTMLElement | null> = { current: document.createElement('section') };
-  return renderHook(() => useHeroSceneGate(ref));
+  const container = document.createElement('section');
+  const ref: RefObject<HTMLElement | null> = { current: container };
+
+  function movePointer(pointerType: 'mouse' | 'touch' = 'mouse') {
+    act(() => {
+      container.dispatchEvent(Object.assign(new Event('pointermove'), { pointerType }));
+    });
+  }
+
+  return { ...renderHook(() => useHeroSceneGate(ref)), movePointer };
 }
 
 function reportVisible(isVisible: boolean) {
@@ -77,11 +85,12 @@ describe('useHeroSceneGate', () => {
     Reflect.deleteProperty(document, 'readyState');
   });
 
-  it('opens once the page is loaded, the browser is idle, the Hero is visible and WebGL2 exists', () => {
+  it('waits for visibility and idle after the mouse moves on a loaded page', () => {
     const { loseContext } = stubWebGL(true);
-    const { result } = renderGate();
+    const { result, movePointer } = renderGate();
     expect(result.current).toBe(false);
 
+    movePointer();
     reportVisible(true);
     expect(result.current).toBe(false);
 
@@ -92,8 +101,9 @@ describe('useHeroSceneGate', () => {
 
   it('also opens when the idle moment arrives before the Hero becomes visible', () => {
     stubWebGL(true);
-    const { result } = renderGate();
+    const { result, movePointer } = renderGate();
 
+    movePointer();
     advance(200);
     expect(result.current).toBe(false);
 
@@ -108,8 +118,9 @@ describe('useHeroSceneGate', () => {
       return 1;
     });
     vi.stubGlobal('cancelIdleCallback', vi.fn());
-    const { result } = renderGate();
+    const { result, movePointer } = renderGate();
 
+    movePointer();
     reportVisible(true);
 
     expect(result.current).toBe(true);
@@ -118,8 +129,9 @@ describe('useHeroSceneGate', () => {
   it('waits for the window load event', () => {
     stubWebGL(true);
     setReadyState('loading');
-    const { result } = renderGate();
+    const { result, movePointer } = renderGate();
 
+    movePointer();
     reportVisible(true);
     advance(1_000);
     expect(result.current).toBe(false);
@@ -132,10 +144,25 @@ describe('useHeroSceneGate', () => {
     expect(result.current).toBe(true);
   });
 
+  it('waits for a mouse move before probing WebGL and ignores touch movement', () => {
+    const { getContext } = stubWebGL(true);
+    const { result, movePointer } = renderGate();
+    reportVisible(true);
+    advance(200);
+    movePointer('touch');
+
+    expect(result.current).toBe(false);
+    expect(getContext).not.toHaveBeenCalled();
+
+    movePointer();
+    expect(result.current).toBe(true);
+  });
+
   it('stays closed while the Hero is not visible', () => {
     stubWebGL(true);
-    const { result } = renderGate();
+    const { result, movePointer } = renderGate();
 
+    movePointer();
     advance(5_000);
     expect(result.current).toBe(false);
 
@@ -169,18 +196,21 @@ describe('useHeroSceneGate', () => {
   });
 
   it('stays closed when WebGL2 is not available', () => {
-    stubWebGL(false);
-    const { result } = renderGate();
+    const { getContext } = stubWebGL(false);
+    const { result, movePointer } = renderGate();
 
+    movePointer();
     reportVisible(true);
     advance(200);
 
+    expect(getContext).toHaveBeenCalledWith('webgl2');
     expect(result.current).toBe(false);
   });
 
   it('closes again when the tier changes to lite after opening', () => {
     stubWebGL(true);
-    const { result, rerender } = renderGate();
+    const { result, rerender, movePointer } = renderGate();
+    movePointer();
     reportVisible(true);
     advance(200);
     expect(result.current).toBe(true);
