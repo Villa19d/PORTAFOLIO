@@ -107,8 +107,14 @@ Separa el usuario y la contraseña en `DB_USER` y `DB_PASSWORD`, y ajusta el `DB
 
 ## 4. Validaciones de Salud
 
-- Render utilizará la ruta de salud configurada (ej. `HEAD /api/health` o `GET /api/health`) para monitorear si la aplicación se levantó correctamente. El controller de health no se conecta a la base de datos, garantizando que un reinicio de la base de datos no marque a la aplicación como caída (si esto no es deseado) y evitando falsos positivos o negativos al escalar a cero la base de datos Neon.
+Usar `GET /api/health` o `HEAD /api/health` para Render y UptimeRobot. En el perfil `prod`, tanto esta ruta como `/actuator/health` pueden responder 200 con PostgreSQL suspendido. Para comprobar el acceso a datos, hacer una lectura puntual de `GET /api/projects`. Programar esa lectura como monitor despertaría a Neon.
 
+### 4.1. Verificar el reposo de Neon
+
+1. Antes de desplegar, verificar que Neon admite conexiones. El arranque necesita acceso a PostgreSQL. Si se agotó la cuota del periodo, esperar a que se restablezca el acceso antes de reiniciar Render. Verificar también que un despliegue simultáneo de Vercel pueda obtener los proyectos y CV vigentes.
+2. Confirmar `SPRING_PROFILES_ACTIVE=prod` y revisar posibles sobrescrituras en Render de `SPRING_DATASOURCE_HIKARI_MINIMUMIDLE`, `SPRING_DATASOURCE_HIKARI_IDLETIMEOUT`, `SPRING_DATASOURCE_HIKARI_KEEPALIVETIME` y `MANAGEMENT_HEALTH_DB_ENABLED`. Los valores esperados son `0`, `60000`, `0` y `false`, respectivamente.
+3. Tras el arranque, observar en Neon una ventana de 15 minutos sin consultas de usuarios, builds ni tareas de mantenimiento. Mantener el monitor de salud activo y evitar el editor SQL. El pool puede tardar unos 60–90 segundos en quedar vacío. Comprobar por separado que Neon se suspende y que los sondeos de salud lo dejan suspendido.
+4. Consultar `GET /api/projects` una vez y confirmar que responde 200 con los proyectos publicados. Verificar el siguiente guardado real desde el panel y su lectura posterior. Revisar las CU-h a las 24 horas y a los siete días. Si hay errores de reconexión, restaurar el despliegue anterior de Render y sus variables.
 
 ## 5. Despliegue de Frontend (Vercel)
 

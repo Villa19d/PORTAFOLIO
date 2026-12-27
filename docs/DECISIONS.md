@@ -71,10 +71,13 @@
 - **Decisión:** La descripción markdown se renderiza en el frontend SIN HTML crudo (sanitizada). El backend asume que el frontend aplicará esta restricción (una restricción para el Sprint S6).
 - **Consecuencia:** Menor riesgo de ataques XSS. El backend no necesita procesar, limpiar o sanitizar el markdown antes de guardarlo en base de datos.
 
-## 11. Conexiones de Base de Datos y HikariCP en Neon (Ticket 4.1)
-- **Contexto:** Neon, al ser una base de datos serverless (con escalado a cero), cierra abruptamente las conexiones inactivas (idle) después de 5 minutos, provocando errores en HikariCP si intenta reutilizarlas.
-- **Decisión:** Se bajó el parámetro `max-lifetime` de HikariCP a 4 minutos (240000 ms) en el perfil de producción (`application-prod.yml`).
-- **Consecuencia:** HikariCP cerrará y reciclará proactivamente las conexiones antes de que Neon las cierre a la fuerza, evitando picos de errores o latencia intermitente al levantar la app.
+## 11. Conexiones de HikariCP y suspensión de Neon (4.1, revisión S14-T2)
+
+Con el mínimo de una conexión y una vida máxima de cuatro minutos, HikariCP validaba y reponía conexiones aunque nadie usara el portafolio. Esta actividad periódica puede impedir los cinco minutos de inactividad que requiere Neon Free para suspender el cómputo.
+
+En `application-prod.yml` se permite que el pool quede vacío (`minimum-idle: 0`), se retiran las conexiones ociosas a partir de un minuto (`idle-timeout: 60000`) y se desactivan los sondeos periódicos (`keepalive-time: 0`). Se conserva `max-lifetime: 240000` y se hereda el máximo de cuatro conexiones. La primera consulta tras el reposo abre una conexión y puede esperar a que Neon se reactive.
+
+En producción, `management.health.db.enabled: false` evita que Actuator abra una conexión al consultar la salud del servicio. Un HTTP 200 en las rutas de salud confirma que la aplicación responde. La disponibilidad de PostgreSQL se comprueba mediante operaciones reales. Flyway, la validación de Hibernate y la purga de mensajes siguen accediendo a la base al arrancar.
 
 ## 12. Auditoría de Cabeceras de Cliente y Resolución Anti-Spoofing de IP (Ticket 4.4)
 - **Contexto:** El script de humo detectó evasión de Rate Limit al inyectar cabeceras manipuladas por el cliente. Se requirió auditar el camino real de la petición (`Cliente → Edge de Render / Cloudflare → App en Tomcat`) para identificar qué cabeceras son de confianza estricta.
