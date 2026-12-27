@@ -83,8 +83,10 @@ export async function fetchCvWithRetry(
 }
 
 async function main() {
+  const requireUpdate = process.argv.includes('--require-update');
   if (!API_URL) {
     console.log('API_URL not set. Skipping CV snapshot update.');
+    if (requireUpdate) process.exitCode = 1;
     return;
   }
 
@@ -97,12 +99,12 @@ async function main() {
       console.log('CV snapshot updated successfully.');
     } else {
       console.warn(`Keeping existing CV snapshot. Reason: ${result.reason}`);
-      process.exit(0);
+      if (requireUpdate) process.exitCode = 1;
     }
   } catch (error) {
     console.warn(`Unexpected error: ${error.message}`);
     console.warn('Keeping existing CV snapshot.');
-    process.exit(0);
+    if (requireUpdate) process.exitCode = 1;
   }
 }
 

@@ -3,15 +3,15 @@
     "id": "206b3b28-8919-4057-b656-8e9c1b2a6259",
     "slug": "nitrostore",
     "title": {
-      "es": "NitroStore",
-      "en": "NitroStore"
+      "es": "NitroStore Ecommerce",
+      "en": "NitroStore Ecommerce"
     },
     "summary": {
       "es": "Tienda en línea full-stack con carrito dual (invitado y usuario), pagos con Braintree y arquitectura desacoplada: React en Vercel y API Django en Render.",
       "en": "Full-stack e-commerce store with a dual cart (guest and user), Braintree payments and a decoupled architecture: React on Vercel and a Django API on Render."
     },
     "description": {
-      "es": "## Qué es\nPlataforma de comercio electrónico con frontend SPA y una API REST modular.\n\n## Lo más interesante\n- **Carrito en dos capas:** localStorage para invitados y persistencia en PostgreSQL para usuarios autenticados, con sincronización automática al iniciar sesión.\n- **Pagos:** integración con Braintree (nonces, control de inventario y generación de órdenes).\n- **Autenticación:** JWT con Djoser y acceso social (Google y GitHub).\n- **Despliegue:** resolví disco efímero y SMTP bloqueado en la nube usando almacenamiento de objetos compatible con S3 y la API HTTP de Resend para correos.\n- Reseñas con calificación, perfiles de usuario y filtros por categoría y stock.",
+      "es": "## Qué es\nPlataforma de comercio electrónico con frontend SPA y una API REST modular.\n\n## Lo más interesante\n- **Carrito en dos capas:** localStorage para invitados y persistencia en PostgreSQL para usuarios autenticados, con sincronización automática al iniciar sesión.\n- **Pagos:** integración con Braintree (nonces, control de inventario y generación de órdenes).\n- **Autenticación:** JWT con Djoser y acceso social (Google y GitHub).\n- **Despliegue:** resolví disco efímero y SMTP bloqueado en la nube usando almacenamiento de objetos compatible con S3 y la API HTTP de Resend para correos.\n- Reseñas con calificación, perfiles de usuario y filtros por categoría y stock.\n\n## Cómo probarlo:\n- Pagos en modo sandbox de Braintree. Tarjeta de prueba: 4111 1111 1111 1111, cualquier fecha futura y CVV”\n- Inicia sesión con tu cuenta de Google o GitHub",
       "en": "## What it is\nAn e-commerce platform with an SPA frontend and a modular REST API.\n\n## Highlights\n- **Two-layer cart:** localStorage for guests and PostgreSQL persistence for authenticated users, synced automatically on login.\n- **Payments:** Braintree integration (nonces, inventory control and order creation).\n- **Authentication:** JWT with Djoser and social login (Google and GitHub).\n- **Deployment:** I worked around ephemeral disks and blocked SMTP in the cloud using S3-compatible object storage and Resend's HTTP API for email.\n- Ratings and reviews, user profiles, and category and stock filters."
     },
     "techStack": [
@@ -25,7 +25,7 @@
       "Vercel",
       "Render"
     ],
-    "imageUrl": "https://example.com/placeholder.png",
+    "imageUrl": "https://res.cloudinary.com/w6ydqvtv/image/upload/v1794328095/portfolio/projects/se6nlapknnyd75fstcww.jpg",
     "videoUrl": null,
     "repoUrl": "https://github.com/Villa19d/Ecommerce",
     "liveUrl": "https://ecommerce.rodrigodvillar.com/",
@@ -33,25 +33,60 @@
     "published": true,
     "displayOrder": 1,
     "createdAt": "2026-10-23T04:10:17.805155Z",
-    "updatedAt": "2026-10-23T04:10:17.805182Z"
+    "updatedAt": "2026-11-10T16:57:29.336967Z",
+    "media": [
+      {
+        "type": "IMAGE",
+        "url": "https://res.cloudinary.com/w6ydqvtv/image/upload/v1794328129/portfolio/projects/vg1bpnetmuxxrbjkf6uk.png"
+      },
+      {
+        "type": "IMAGE",
+        "url": "https://res.cloudinary.com/w6ydqvtv/image/upload/v1794328119/portfolio/projects/mpb0owcdrhemztecmgm4.jpg"
+      },
+      {
+        "type": "IMAGE",
+        "url": "https://res.cloudinary.com/w6ydqvtv/image/upload/v1794328135/portfolio/projects/dx8fnmxfkvkac2npgmgx.png"
+      },
+      {
+        "type": "IMAGE",
+        "url": "https://res.cloudinary.com/w6ydqvtv/image/upload/v1794328131/portfolio/projects/zymwksxhjs3jo9fjv2wy.png"
+      },
+      {
+        "type": "IMAGE",
+        "url": "https://res.cloudinary.com/w6ydqvtv/image/upload/v1794328125/portfolio/projects/a0mgcvddho8sfjxtezjp.png"
+      },
+      {
+        "type": "IMAGE",
+        "url": "https://res.cloudinary.com/w6ydqvtv/image/upload/v1794328122/portfolio/projects/nhbtjcrnzeisboo6ftaj.png"
+      },
+      {
+        "type": "IMAGE",
+        "url": "https://res.cloudinary.com/w6ydqvtv/image/upload/v1794328203/portfolio/projects/kkr0g7lbgt7dbjj6wvjy.jpg"
+      }
+    ],
+    "repos": [
+      {
+        "label": null,
+        "url": "https://github.com/Villa19d/Ecommerce"
+      }
+    ]
   },
   {
     "id": "216b80b6-41bb-4f2d-a6aa-e10b775193cc",
     "slug": "portfolio",
     "title": {
-      "es": "Este portafolio",
-      "en": "This portfolio"
+      "es": "Portafolio Full-Stack ",
+      "en": "Full-Stack Portfolio"
     },
     "summary": {
-      "es": "Portafolio full-stack con React 19 y Spring Boot: API con JWT, rate limiting, documentación Swagger y un frontend que nunca se muestra vacío aunque el backend esté dormido.",
-      "en": "Full-stack portfolio with React 19 and Spring Boot: JWT-secured API, rate limiting, Swagger docs and a frontend that never renders empty even when the backend is asleep."
+      "es": "Plataforma web resiliente con React 19 y Spring Boot: experiencias 3D interactivas (Three.js), panel admin con carga multimedia a Cloudinary, JWT en cookies HttpOnly, rate limiting anti-spoofing y snapshot SRE para cero lag por cold-start.",
+      "en": "Resilient web platform built with React 19 and Spring Boot: interactive 3D experiences (Three.js), admin dashboard with Cloudinary uploads, HttpOnly JWT security, anti-spoofing rate limiting, and an SRE snapshot strategy for zero cold-start lag."
     },
     "description": {
-      "es": "## Decisiones técnicas\n- **Frontend:** React 19, TypeScript, Vite y Tailwind v4, con carga diferida del código pesado y degradación en móvil.\n- **Backend:** Spring Boot con Spring Security y JWT (refresh en cookie HttpOnly), migraciones con Flyway y documentación con Swagger.\n- **Resiliencia:** un snapshot de los datos se muestra al instante mientras la API despierta del cold start.\n- **Seguridad:** rate limiting por IP con Bucket4j, validado con un script de pruebas contra producción.\n- **Despliegue:** frontend en Vercel, backend en Docker sobre Render y PostgreSQL en Neon.",
-      "en": "## Technical decisions\n- **Frontend:** React 19, TypeScript, Vite and Tailwind v4, with lazy-loaded heavy code and graceful degradation on mobile.\n- **Backend:** Spring Boot with Spring Security and JWT (refresh token in an HttpOnly cookie), Flyway migrations and Swagger docs.\n- **Resilience:** a data snapshot renders instantly while the API wakes from a cold start.\n- **Security:** per-IP rate limiting with Bucket4j, validated by a smoke-test script against production.\n- **Deployment:** frontend on Vercel, Dockerized backend on Render and PostgreSQL on Neon."
+      "es": "Plataforma web personal de grado de ingeniería diseñada como un monorepo desacoplado, combinando una experiencia visual interactiva de alto rendimiento con una arquitectura backend segura y tolerante a los límites de la nube gratuita.\n\n### 🚀 Aspectos Clave de Ingeniería\n\n- **Arquitectura SRE de Snapshot (Zero Cold-Start):** Para mitigar la suspensión por inactividad de Render Free, el frontend pre-carga snapshots estáticos generados durante el build en Vercel. Esto garantiza un **LCP < 1.2s**, **CLS estricto de 0** y visualización instantánea mientras el backend despierta.\n- **Rendimiento Adaptativo & Modo Lite:** Motor con `usePerformanceTier` que evalúa hardware (`deviceMemory`, núcleos) y mide caídas de FPS con `requestAnimationFrame`, degradando de forma reactiva a `[data-perf=\"lite\"]` en equipos sin GPU sin alterar contenido ni layout.\n- **Experiencias 3D Diferidas (Three.js & Cannon-es):**\n  - **Hero Particles:** Malla reactiva al cursor cargada solo en escritorios con WebGL2 y tier full. En celulares jamás se descarga el chunk 3D.\n  - **Bento 3D World:** Habitación interactiva con simulación de física rígida, modo primera persona e interacción con audio generativo vía Web Audio API.\n- **Seguridad Backend y Protección de IP:**\n  - Autenticación administrativa mediante JWT *stateless* (`HS256`): access token en memoria y refresh token en cookie `HttpOnly`, `Secure` y `SameSite=Lax`.\n  - Rate limiting con **Bucket4j + Caffeine**.\n  - **Mitigación de IP Spoofing (ADR 12):** Resolución de IP adaptada a Render (`TRUSTED_HOPS = 3`), normalización de prefijos IPv6 (`/64`) y fallback nativo a socket TCP.\n  - Protección de formularios anti-spam mediante **Cloudflare Turnstile** con validación *fail-closed*.\n- **Panel de Administración Completo:**\n  - CRUD integral de proyectos con gestión de enlaces (`repos[]`) y galería multimedia (`media[]`, imágenes y videos de YouTube).\n  - Subida directa de imágenes y CV (PDFs) hacia **Cloudinary** mediante firmas criptográficas temporales (`/api/admin/uploads/sign`), evitando que archivos pesados consuman la memoria RAM del servidor (~512MB).\n  - Bandeja para visualización de mensajes de contacto y purga programada de retención a 30 días.\n\n### 🛠️ Despliegue e Infraestructura\n- **Frontend:** Vercel (Edge CDN + Brotli/Gzip).\n- **Backend:** Render (Contenedor Docker Alpine multi-stage con JVM afinada a 512MB).\n- **Base de Datos:** Neon Serverless PostgreSQL (migraciones versionadas con Flyway y timeout de conexión adaptado).\n- **Servicios:** Cloudinary (Media/PDFs CDN), Resend (API HTTP para correos, sin bloqueos SMTP), Cloudflare (DNS/Turnstile).",
+      "en": "Engineering-grade personal web platform designed as a decoupled monorepo, combining high-performance interactive visual experiences with a robust, resilient backend architecture tailored for free cloud environments.\n\n### 🚀 Key Engineering Highlights\n\n- **SRE Snapshot Strategy (Zero Cold-Start):** To overcome cold-start delays from free-tier containers on Render, the frontend leverages pre-built static snapshots served from Vercel's edge. This ensures an **LCP < 1.2s**, **strict 0 CLS**, and instant rendering while the backend spins up.\n- **Adaptive Performance & Lite Mode:** Custom engine using `usePerformanceTier` monitoring hardware specs (`deviceMemory`, CPU cores) and runtime FPS via `requestAnimationFrame`. Automatically degrades to `[data-perf=\"lite\"]` on low-power devices without sacrificing layout or content.\n- **Deferred 3D Experiences (Three.js & Cannon-es):**\n  - **Hero Particles:** Interactive cursor-reactive particle field loaded exclusively on desktop with WebGL2 and full tier. Mobile devices never download the Three.js bundle.\n  - **Bento 3D World:** Interactive low-poly room with real-time rigid body physics, first-person mode, and synthesized procedural audio via Web Audio API.\n- **Backend Security & Anti-Spoofing:**\n  - Stateless JWT authentication (`HS256`): short-lived access token in memory and refresh token stored in an `HttpOnly`, `Secure`, `SameSite=Lax` cookie.\n  - IP-based rate limiting via **Bucket4j + Caffeine**.\n  - **IP Spoofing Mitigation (ADR 12):** Custom IP resolver configured for Render proxy topology (`TRUSTED_HOPS = 3`), IPv6 `/64` subnet clustering, and TCP socket fallback.\n  - Anti-spam protection powered by **Cloudflare Turnstile** with a *fail-closed* architecture.\n- **Full Admin Control Panel:**\n  - Comprehensive project management with multi-repo support (`repos[]`) and media gallery (`media[]` supporting Cloudinary images and YouTube videos).\n  - Direct browser-to-Cloudinary signed uploads for PDFs and images, preventing heavy payloads from touching the server's limited RAM (~512MB).\n  - Contact inbox dashboard with an automated 30-day retention cleanup job.\n\n### 🛠️ Deployment & Infrastructure\n- **Frontend:** Vercel (Edge CDN + Brotli/Gzip compression).\n- **Backend:** Render (Multi-stage Alpine Docker container with JVM tuned for 512MB RAM).\n- **Database:** Neon Serverless PostgreSQL (managed schema migrations with Flyway).\n- **External Services:** Cloudinary (Media/PDF CDN), Resend (Transactional Email HTTP API), Cloudflare (DNS/Turnstile)."
     },
     "techStack": [
-      "React",
       "TypeScript",
       "Vite",
       "Tailwind CSS",
@@ -59,9 +94,14 @@
       "PostgreSQL",
       "Docker",
       "Vercel",
-      "Render"
+      "Render",
+      "React 19",
+      "Java 21",
+      "Three.js",
+      "Cloudinary",
+      "Cloudflare"
     ],
-    "imageUrl": "https://example.com/placeholder.png",
+    "imageUrl": "https://res.cloudinary.com/w6ydqvtv/image/upload/v1794335154/portfolio/projects/es9g39dwdjxdv7ruaoaz.png",
     "videoUrl": null,
     "repoUrl": "https://github.com/Villa19d/PORTAFOLIO",
     "liveUrl": "https://rodrigodvillar.com/",
@@ -69,14 +109,30 @@
     "published": true,
     "displayOrder": 2,
     "createdAt": "2026-10-20T01:15:45.003302Z",
-    "updatedAt": "2026-10-23T04:53:57.381578Z"
+    "updatedAt": "2026-11-10T18:31:20.8992Z",
+    "media": [
+      {
+        "type": "IMAGE",
+        "url": "https://res.cloudinary.com/w6ydqvtv/image/upload/v1794335181/portfolio/projects/ht2z688czbg0hjrfh5q3.png"
+      },
+      {
+        "type": "IMAGE",
+        "url": "https://res.cloudinary.com/w6ydqvtv/image/upload/v1794335211/portfolio/projects/wxnec0qpfrgw69iwabn5.png"
+      }
+    ],
+    "repos": [
+      {
+        "label": null,
+        "url": "https://github.com/Villa19d/PORTAFOLIO"
+      }
+    ]
   },
   {
     "id": "9becb0ef-188d-482e-85db-4ee7aaa43b63",
     "slug": "carrito-iot",
     "title": {
-      "es": "Carrito IoT: control remoto con AWS” / “IoT Robot Car: Remote Control on AWS",
-      "en": "“Carrito IoT: control remoto con AWS” / “IoT Robot Car: Remote Control on AWS"
+      "es": "Carrito IoT: control remoto con AWS",
+      "en": "IoT Robot Car: Remote Control on AWS"
     },
     "summary": {
       "es": "Sistema IoT full-stack diseñado para la telemetría, monitoreo y control remoto en tiempo real de un vehículo robótico basado en ESP8266. Cuenta con un backend en Python/Flask que implementa comunicación bidireccional continua mediante WebSockets nativos (puerto 5000) y una API REST (puerto 5001) des",
@@ -101,13 +157,91 @@
       "Vercel"
     ],
     "imageUrl": "https://res.cloudinary.com/w6ydqvtv/image/upload/v1793903492/portfolio/projects/y9hskhuljm0zlwco4blk.jpg",
-    "videoUrl": null,
+    "videoUrl": "https://youtu.be/vVt9H2Y3C_A",
     "repoUrl": "https://github.com/Villa19d/Iot_carrito_aws_frontend",
     "liveUrl": "https://iot-carrito-aws-frontend.vercel.app",
     "featured": true,
     "published": true,
     "displayOrder": 3,
     "createdAt": "2026-11-05T18:35:14.390707Z",
-    "updatedAt": "2026-11-05T18:40:21.712876Z"
+    "updatedAt": "2026-11-10T14:26:32.638689Z",
+    "media": [
+      {
+        "type": "IMAGE",
+        "url": "https://res.cloudinary.com/w6ydqvtv/image/upload/v1794281155/portfolio/projects/wkzjjmigbpdlugpsvjmn.jpg"
+      },
+      {
+        "type": "IMAGE",
+        "url": "https://res.cloudinary.com/w6ydqvtv/image/upload/v1794281158/portfolio/projects/dlixygcfhiypa9xejaqs.jpg"
+      },
+      {
+        "type": "YOUTUBE",
+        "url": "https://www.youtube.com/watch?v=vVt9H2Y3C_A"
+      }
+    ],
+    "repos": [
+      {
+        "label": "Frontend",
+        "url": "https://github.com/Villa19d/Iot_carrito_aws_frontend"
+      },
+      {
+        "label": "API + BD",
+        "url": "https://github.com/Villa19d/Iot_carrito_aws_backend"
+      }
+    ]
+  },
+  {
+    "id": "a0474691-c8f2-487c-ae31-3aa7d801bd88",
+    "slug": "apv-administrador-de-pacientes-veterinarios",
+    "title": {
+      "es": "Administrador de Pacientes Veterinarios",
+      "en": "APV — Veterinary Patient Manager"
+    },
+    "summary": {
+      "es": "Sistema de administración de pacientes veterinarios: registro, edición y eliminación de pacientes, gestión de citas, autenticación con JWT y confirmación de cuenta por correo con Nodemailer.",
+      "en": "Veterinary patient management system: patient registration, editing and deletion, appointment management, JWT authentication and account confirmation by email with Nodemailer."
+    },
+    "description": {
+      "es": "APV es un sistema de administración de pacientes veterinarios: permite registrar, editar y eliminar pacientes, gestionar citas, autenticación con JWT y confirmación de cuenta por correo con Nodemailer.\nAcceso demo: puedes entrar con la cuenta luisrodrigo1005@gmail.com y la contraseña dsv12e3sc[S][#[\"A1. También puedes crear tu propia cuenta si prefieres.",
+      "en": "- APV is a veterinary patient management system: it lets you register, edit and delete patients, manage appointments, with JWT authentication and account confirmation by email with Nodemailer.\n\nDemo access: you can log in with the account luisrodrigo1005@gmail.com and the password dsv12e3sc[S][#[\"A1. You can also create your own account if you prefer."
+    },
+    "techStack": [
+      "MongoDB",
+      "Express",
+      "React",
+      "Node.js",
+      "JWT",
+      "Nodemailer",
+      "Tailwind CSS"
+    ],
+    "imageUrl": "https://res.cloudinary.com/w6ydqvtv/image/upload/v1796526568/portfolio/projects/fffxh5wncuuznmg75ojz.png",
+    "videoUrl": null,
+    "repoUrl": "https://github.com/Villa19d/javascript-moderno-portfolio",
+    "liveUrl": "https://adminpacientesmern.netlify.app/",
+    "featured": false,
+    "published": true,
+    "displayOrder": 4,
+    "createdAt": "2026-12-06T03:09:35.984855Z",
+    "updatedAt": "2026-12-06T03:29:47.034481Z",
+    "media": [
+      {
+        "type": "IMAGE",
+        "url": "https://res.cloudinary.com/w6ydqvtv/image/upload/v1796526274/portfolio/projects/cvqf68742sczvjtagvm5.png"
+      },
+      {
+        "type": "IMAGE",
+        "url": "https://res.cloudinary.com/w6ydqvtv/image/upload/v1796526275/portfolio/projects/t0k20btsivaa52gcygbc.png"
+      },
+      {
+        "type": "IMAGE",
+        "url": "https://res.cloudinary.com/w6ydqvtv/image/upload/v1796526275/portfolio/projects/pulkgh922sbou1wso4ah.png"
+      }
+    ],
+    "repos": [
+      {
+        "label": null,
+        "url": "https://github.com/Villa19d/javascript-moderno-portfolio"
+      }
+    ]
   }
 ]

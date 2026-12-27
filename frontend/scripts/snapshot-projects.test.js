@@ -19,7 +19,7 @@ describe('snapshot-projects script', () => {
     expect(global.fetch).toHaveBeenCalled();
   });
 
-  it('should return KEEP_EXISTING if empty array is returned', async () => {
+  it('updates the snapshot when the API confirms there are no published projects', async () => {
     global.fetch = vi.fn().mockResolvedValue({
       ok: true,
       json: async () => []
@@ -30,7 +30,7 @@ describe('snapshot-projects script', () => {
     const mockDelay = async (ms) => { time += ms; };
 
     const result = await fetchProjectsWithRetry('http://localhost', 90000, 10000, 20000, mockDelay, mockGetTime);
-    expect(result).toEqual({ action: 'KEEP_EXISTING', reason: 'EMPTY_ARRAY' });
+    expect(result).toEqual({ action: 'UPDATE', data: [] });
   });
   
   it('should throw or retry if missing required keys', async () => {

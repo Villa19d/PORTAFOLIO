@@ -47,11 +47,6 @@ export async function fetchProjectsWithRetry(
         throw new Error('Invalid data format: Expected an array');
       }
 
-      if (data.length === 0) {
-        console.warn(`[Attempt ${attempt}] API returned an empty array.`);
-        return { action: 'KEEP_EXISTING', reason: 'EMPTY_ARRAY' };
-      }
-
       // Check min keys on all items
       for (const p of data) {
         if (!p.slug || !p.title?.es || !p.title?.en || !p.techStack || p.imageUrl === undefined || p.repoUrl === undefined) {
@@ -81,8 +76,10 @@ export async function fetchProjectsWithRetry(
 }
 
 async function main() {
+  const requireUpdate = process.argv.includes('--require-update');
   if (!API_URL) {
     console.log('API_URL not set. Skipping project snapshot update.');
+    if (requireUpdate) process.exitCode = 1;
     return;
   }
 
@@ -95,12 +92,12 @@ async function main() {
       console.log('Project snapshot updated successfully.');
     } else {
       console.warn(`Keeping existing snapshot. Reason: ${result.reason}`);
-      process.exit(0);
+      if (requireUpdate) process.exitCode = 1;
     }
   } catch (error) {
     console.warn(`Unexpected error: ${error.message}`);
     console.warn('Keeping existing snapshot.');
-    process.exit(0);
+    if (requireUpdate) process.exitCode = 1;
   }
 }
 
