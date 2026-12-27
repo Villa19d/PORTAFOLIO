@@ -23,8 +23,16 @@ spring:
     lazy-initialization: true
   datasource:
     hikari:
-      # Neon severless idle connection drops after 5 minutes
+      # Allow Neon to suspend between requests, even while Render stays up.
+      minimum-idle: 0
+      idle-timeout: 60000
+      keepalive-time: 0
       max-lifetime: 240000
+
+management:
+  health:
+    db:
+      enabled: false
 
 springdoc:
   # Pre-carga el spec OpenAPI al arrancar aunque lazy-init esté activo.
