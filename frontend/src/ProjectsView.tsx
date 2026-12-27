@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import type { Project } from './features/projects/types';
 import type { ProjectInput } from './adminProjectsApi';
 import ProjectForm from './ProjectForm';
@@ -35,6 +35,10 @@ export default function ProjectsView() {
   const deleteMutation = useDeleteAdminProject();
   const [editingProject, setEditingProject] = useState<Project | null>(null);
   const [showForm, setShowForm] = useState(false);
+  const initialProject = useMemo(
+    () => editingProject ? toProjectInput(editingProject) : undefined,
+    [editingProject],
+  );
 
   async function saveProject(project: ProjectInput) {
     if (editingProject) {
@@ -49,7 +53,7 @@ export default function ProjectsView() {
   if (showForm || editingProject) {
     return (
       <ProjectForm
-        initialValue={editingProject ? toProjectInput(editingProject) : undefined}
+        initialValue={initialProject}
         onCancel={() => { setShowForm(false); setEditingProject(null); }}
         onSubmit={saveProject}
       />

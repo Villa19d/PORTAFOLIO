@@ -133,19 +133,24 @@ Debes configurar **ambas** variables de entorno en Vercel para que el proyecto c
 2. **`API_URL`**: `https://api.rodrigodvillar.com`
    - **Por qué**: Se usa exclusivamente en el entorno de Node.js durante el proceso de *build* (script `prebuild` -> `snapshot-projects.mjs`). No es expuesta al navegador. Permite que el proceso de despliegue extraiga un *snapshot* inicial de la base de datos de forma segura, incluso si la API de producción estuviera dormida.
 
-### 5.3 Regeneración de Snapshots de Proyectos
+### 5.3 Copias públicas de proyectos y CV
 
-El frontend usa un archivo local estático (`src/data/projects.snapshot.json`) como respaldo. Esto garantiza que la página web jamás quede "en blanco", incluso mientras el backend (en su plan gratuito de Render) está despertando (*cold start*, que puede tardar ~30 a 50 segundos).
+Vercel intenta regenerar los archivos de `frontend/src/data/` durante la compilación. Si la API falla, utiliza las copias de Git. Una respuesta válida y vacía representa un catálogo sin proyectos o un CV retirado por el administrador. El sitio muestra los proyectos de la versión publicada y carga los PDF desde sus enlaces públicos de Cloudinary.
 
-El script `npm run snapshot` actualiza este archivo en Vercel durante cada despliegue, logrando una sincronización continua con la base de datos de producción.
+Tras publicar, despublicar o editar proyectos o documentos en el admin, actualizar ambas copias desde PowerShell, dentro de `frontend/`.
 
-Para commitear un *snapshot* real por primera vez o actualizarlo manualmente para persistirlo en el código fuente:
-1. Asegúrate de tener proyectos reales creados en producción.
-2. Desde la terminal, en la carpeta `frontend`, ejecuta:
-   ```bash
-   API_URL=https://api.rodrigodvillar.com npm run snapshot
-   ```
-3. Verifica los cambios en `src/data/projects.snapshot.json` y realiza un *commit*.
+```powershell
+$env:API_URL = 'https://api.rodrigodvillar.com'
+npm run snapshot -- --require-update
+if ($LASTEXITCODE -ne 0) { throw 'No se actualizaron los proyectos' }
+npm run snapshot:cv -- --require-update
+if ($LASTEXITCODE -ne 0) { throw 'No se actualizó el CV' }
+git diff -- src/data/projects.snapshot.json src/data/cv.snapshot.json
+```
+
+Revisar los slugs, medios y documentos por idioma antes de guardar ambos archivos en Git. La actualización de Git protege los despliegues futuros. Guardar en el admin actualiza Neon y los cambios en el catálogo se hacen visibles al desplegar el frontend. Mantener el modo auxiliar de Vercel sin `--require-update` permite desplegar en caso de una caída con las copias previamente revisadas.
+
+En caso de una caída durante la revisión, comparar la vista previa con la versión pública. Deben aparecer los mismos proyectos y enlaces de CV, salvo cambios intencionales de contenido. Si falta contenido, conservar en Vercel la versión vigente hasta tener copias actualizadas.
 
 ## 6. Pruebas de Humo en Producción (Smoke Tests)
 

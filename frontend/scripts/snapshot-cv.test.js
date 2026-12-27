@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { isValidCvDocument, isValidCvState } from './snapshot-cv.mjs';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { fetchCvWithRetry, isValidCvDocument, isValidCvState } from './snapshot-cv.mjs';
 
 describe('snapshot-cv validation', () => {
   it('accepts null and well-formed documents', () => {
@@ -25,5 +25,28 @@ describe('snapshot-cv validation', () => {
     expect(isValidCvState({ es: null })).toBe(false);
     expect(isValidCvState({ es: { url: 'u' }, en: null })).toBe(false);
     expect(isValidCvState(null)).toBe(false);
+  });
+});
+
+describe('snapshot-cv refresh', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('keeps the committed snapshot if the API is unavailable', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(null, { status: 503 })));
+
+    await expect(fetchCvWithRetry('http://localhost', 1)).resolves.toEqual({
+      action: 'KEEP_EXISTING',
+      reason: 'HTTP error! status: 503',
+    });
+  });
+
+  it('accepts an explicit removal from the API', async () => {
+    const emptyCv = { es: null, en: null };
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(Response.json(emptyCv)));
+
+    await expect(fetchCvWithRetry('http://localhost', 1)).resolves.toEqual({
+      action: 'UPDATE',
+      data: emptyCv,
+    });
   });
 });

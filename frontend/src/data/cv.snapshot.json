@@ -1,1 +1,12 @@
-{ "es": null, "en": null }
+{
+  "es": {
+    "url": "https://res.cloudinary.com/w6ydqvtv/raw/upload/v1794895111/portfolio/cv/n1vxoapneqvpyu30nwet.pdf",
+    "fileName": "Luis_Rodrigo_Del_Villar_CV_Espanol.pdf",
+    "updatedAt": "2026-11-17T05:58:32.577824Z"
+  },
+  "en": {
+    "url": "https://res.cloudinary.com/w6ydqvtv/raw/upload/v1794895119/portfolio/cv/ewo2wmxy6rcxfqft66ux.pdf",
+    "fileName": "Luis_Rodrigo_Del_Villar_Resume_English.pdf",
+    "updatedAt": "2026-11-17T05:58:40.263187Z"
+  }
+}

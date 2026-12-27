@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import ProjectsView from './ProjectsView';
+import { ApiError } from './lib/api';
 
 const mutateAsync = vi.fn().mockResolvedValue(undefined);
 const project = {
@@ -48,5 +49,23 @@ describe('ProjectsView', () => {
 
     await user.click(screen.getByRole('button', { name: 'Borrar' }));
     expect(mutateAsync).toHaveBeenCalledWith('project-1');
+  });
+
+  it('keeps project edits when the server rejects the save and the view renders again', async () => {
+    const user = userEvent.setup();
+    mutateAsync.mockRejectedValueOnce(new ApiError({}, 503));
+    const { rerender } = render(<ProjectsView />);
+
+    await user.click(screen.getByRole('button', { name: 'Editar' }));
+    const slug = screen.getByLabelText('Slug');
+    await user.clear(slug);
+    await user.type(slug, 'nuevo-slug');
+    await user.click(screen.getByRole('button', { name: 'Guardar proyecto' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('No se pudo guardar el proyecto.');
+    rerender(<ProjectsView />);
+    expect(screen.getByLabelText('Slug')).toHaveValue('nuevo-slug');
+    expect(screen.getByRole('button', { name: 'Guardar proyecto' })).toBeEnabled();
+    expect(mutateAsync).toHaveBeenCalledTimes(1);
   });
 });

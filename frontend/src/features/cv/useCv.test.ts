@@ -14,6 +14,14 @@ const liveCv = {
   },
 };
 
+const snapshotCv = {
+  ...liveCv,
+  es: { ...liveCv.es, fileName: 'respaldo.pdf' },
+  en: { ...liveCv.es, fileName: 'backup.pdf' },
+};
+
+vi.mock('../../data/cv.snapshot.json', () => ({ default: snapshotCv }));
+
 describe('useCv', () => {
   beforeEach(() => {
     vi.resetModules();
@@ -25,7 +33,7 @@ describe('useCv', () => {
     const { useCv } = await import('./useCv');
     const { result } = renderHook(() => useCv());
 
-    expect(result.current.cv).toEqual({ en: null, es: null });
+    expect(result.current.cv).toEqual(snapshotCv);
 
     await waitFor(() => expect(result.current.status).toBe('ready'));
     expect(result.current.cv).toEqual(liveCv);
@@ -37,7 +45,7 @@ describe('useCv', () => {
     const { result } = renderHook(() => useCv());
 
     await waitFor(() => expect(result.current.status).toBe('error'));
-    expect(result.current.cv).toEqual({ en: null, es: null });
+    expect(result.current.cv).toEqual(snapshotCv);
   });
 
   it('reuses the module cache on remount without another request', async () => {
